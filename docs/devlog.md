@@ -5,3 +5,13 @@
 - Created `.venv` with Python 3.12 to keep project libraries isolated from the system Python.
 - Created folders voice/, vision/, brain/, face/, body/, docs/ to separate each part of the robot.
 - Added requirements.txt (anthropic, opencv-python, python-dotenv) and .env.example for the API key.
+
+## 2026-12-04 - First feature: eyes + brain test (vision/ask_camera.py)
+- Built a script that shows a live webcam preview; SPACE captures a photo, ESC quits.
+- Photos are saved to vision/captures/ with a timestamp. The folder is in .gitignore because the photos are personal.
+- Each photo is sent with a question (command-line argument, with a default) to claude-sonnet-5-5 using the anthropic SDK.
+- The system prompt makes Claude answer in short Palestinian Arabic, like a friendly robot.
+- The script prints the answer, response time, token counts and estimated cost. Sonnet 5.5 price used: $2 / $10 per 1M input / output tokens.
+- API key is loaded from .env with python-dotenv; clear errors for a missing key, missing camera, and common API failures.
+- Chose effort "medium" so replies are fast enough for a robot but still good at math. Thinking tokens count as output tokens, so max_tokens is 4000.
+- Not done yet: server-side refusal fallbacks (the script only prints a message on refusal).
