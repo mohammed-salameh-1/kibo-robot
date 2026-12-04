@@ -1,0 +1,3 @@
+anthropic
+opencv-python
+python-dotenv
