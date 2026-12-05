@@ -14,9 +14,9 @@ and shows solutions on its face screen.
 - The user (Mohammed, mechatronics student) is a beginner programmer. Always talk to
   him in Arabic (Palestinian dialect), but write all code, comments, docs and
   commit messages in English.
-- Before any code, explain the plan in 3 short lines.
+- Before any code, explain the plan in 3 short lines, and explain the "why" behind it.
 - Build in small steps he can test, not big files at once.
-- After each feature, ask him one question about the code to check he understands it.
+- Do not quiz him with test questions after a feature.
 - Log what was done and why in `docs/devlog.md`, with the date.
 - Use Python 3.12 via the `py -3.12` command, not `python`.
 - Never put API keys or passwords in code. Keys go only in a `.env` file.
