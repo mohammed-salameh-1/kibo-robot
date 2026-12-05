@@ -37,6 +37,9 @@ SYSTEM_PROMPT = (
 
 CAPTURES_DIR = Path(__file__).parent / "captures"
 WINDOW_NAME = "Kibo camera"
+WARMUP_SECONDS = 1.5  # time for the webcam's auto-exposure to settle
+MAX_EXTRA_SECONDS = 3.0  # how much longer to wait if the photo is still dark
+DARK_THRESHOLD = 40  # average pixel brightness (0-255) below this = too dark
 KEY_SPACE = 32
 KEY_ESC = 27
 
@@ -87,22 +90,58 @@ def estimate_cost(
     return (input_tokens * price_input + output_tokens * price_output) / 1_000_000
 
 
-def capture_photo(camera_index: int = 0, warmup_frames: int = 10) -> Path:
+def capture_photo(
+    camera_index: int = 0,
+    warmup_seconds: float = WARMUP_SECONDS,
+    preview: bool = False,
+) -> Path:
     """Open the camera, take one photo, close the camera, return the saved path.
 
-    The first frames of a webcam are often dark while auto-exposure settles,
-    so we read a few frames and keep the last one.
+    A webcam needs time (not a number of frames) to settle its auto-exposure
+    after opening, so we keep reading frames for `warmup_seconds`. If the
+    last frame is still too dark we keep reading for up to
+    MAX_EXTRA_SECONDS more. If it never gets bright, we save the brightest
+    frame we saw and print a warning.
+    With preview=True a small window shows the live image so the user can aim.
     """
-    camera = open_camera(camera_index)
+    camera = open_camera(camera_index)  # uses the DirectShow backend
     try:
-        frame = None
-        for _ in range(warmup_frames):
+        last = None
+        last_brightness = 0.0
+        best, best_brightness = None, -1.0
+        start = time.perf_counter()
+        warm_until = start + warmup_seconds
+        give_up_at = warm_until + MAX_EXTRA_SECONDS
+
+        while True:
             ok, frame = camera.read()
-            if not ok:
-                sys.exit("ERROR: Camera opened but returned no image.")
-        return save_frame(frame)
+            now = time.perf_counter()
+            if ok:
+                last, last_brightness = frame, float(frame.mean())
+                if last_brightness > best_brightness:
+                    best, best_brightness = frame, last_brightness
+                if preview:
+                    shown = frame.copy()
+                    cv2.putText(shown, "Hold still, taking a photo...", (10, 25),
+                                cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
+                    cv2.imshow(WINDOW_NAME, shown)
+                    cv2.waitKey(1)  # lets the window redraw
+            if now >= warm_until and last is not None and last_brightness >= DARK_THRESHOLD:
+                break
+            if now >= give_up_at:
+                break
+
+        if last is None:
+            sys.exit("ERROR: Camera opened but returned no image.")
+        if last_brightness < DARK_THRESHOLD:
+            print(f"WARNING: the photo is dark (brightness {best_brightness:.0f}/255). "
+                  "Is the camera covered, or the room too dark?")
+            last = best
+        return save_frame(last)
     finally:
         camera.release()
+        if preview:
+            cv2.destroyAllWindows()
 
 
 def ask_claude(client: anthropic.Anthropic, image_path: Path, question: str) -> None:

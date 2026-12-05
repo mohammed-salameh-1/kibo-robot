@@ -51,6 +51,8 @@ SYSTEM_PROMPT = (
 CAMERA_PATTERN = re.compile(r"\blook|what do you see", re.IGNORECASE)
 GOODBYE_PATTERN = re.compile(r"\bgood\s?bye\b", re.IGNORECASE)
 
+SHOW_CAMERA_PREVIEW = True  # small window while taking the photo, so you can aim
+
 MAX_HISTORY_MESSAGES = 20  # keep the last 10 exchanges so cost stays small
 MIN_RECORDING_SECONDS = 0.3
 
@@ -159,7 +161,7 @@ def conversation_turn(client, voice, whisper, history):
     if wants_camera(text):
         print("(Looking through the camera...)")
         try:
-            image_path = capture_photo()
+            image_path = capture_photo(preview=SHOW_CAMERA_PREVIEW)
         except SystemExit as error:  # open_camera exits with a clear message
             print(error)
             say(voice, "Sorry, I cannot open my camera right now.")

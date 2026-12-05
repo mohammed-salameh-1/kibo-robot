@@ -60,3 +60,14 @@
 - Tested without a real voice: scripted sentences through the real Claude and Piper (it remembered "green" on the next question, "goodbye" exits), and Sonnet solved a synthetic "12 + 30 = ?" image. A normal turn cost about $0.00003.
 - Found: the webcam photo was very dark (mean brightness 15/255, the same with 60 warm-up frames), so the camera was probably covered or the room was dark. Needs a check with good light.
 - Not done yet: live test with a real voice, wake word instead of ENTER, refusal fallbacks (a refusal just makes Kibo say sorry), and a face display.
+
+## 2026-12-05 - Fix dark "look" photos: time-based camera warm-up
+- Problem: kibo.py's "look" photo was dark (brightness 15/255), while the live preview in ask_camera.py looked fine in the same room.
+- Measured the webcam frame by frame: with DirectShow (cv2.CAP_DSHOW, already used by open_camera) and also with MSMF, the image was bright (about 140-170) from the first frame, and the auto-exposure keeps drifting by about 20 levels. So a fixed number of frames was a weak way to wait, and the earlier dark photos were probably a moment when the camera saw a dark scene or was not ready. I could not reproduce the dark photo afterwards, so the exact cause is not proven.
+- Rewrote capture_photo() in vision/ask_camera.py to be robust anyway:
+  - warms up by time (WARMUP_SECONDS = 1.5), not by frame count;
+  - checks the average brightness of the last frame; if it is below DARK_THRESHOLD (40/255) it keeps reading for up to MAX_EXTRA_SECONDS (3 s) more;
+  - if it never gets bright, it saves the brightest frame it saw and prints a warning ("Is the camera covered, or the room too dark?") instead of silently sending a black photo to Claude;
+  - optional preview=True shows the live image in a small window with "Hold still, taking a photo..." so you can aim. kibo.py turns it on with SHOW_CAMERA_PREVIEW = True.
+- Tested: normal photo takes 2.3 s (brightness 136) with and without preview; a simulated "always dark" scene waited the extra 3 s, printed the warning and saved the brightest frame.
+- Not done yet: lock the exposure manually if the drifting brightness becomes a problem.
