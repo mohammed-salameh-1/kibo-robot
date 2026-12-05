@@ -48,3 +48,15 @@
 - Clear errors: missing voice file (prints the download command) and audio playback failure.
 - Added piper-tts to requirements.txt and installed it in .venv. Piper 1.9 renamed its import to piper_tts.
 - Not done yet: connecting ears -> Claude -> voice into one loop, and trying other voices.
+
+## 2026-12-05 - First real conversation (kibo.py)
+- Built kibo.py in the project root. Loop: ENTER to record -> faster-whisper transcribes -> Claude answers -> Piper speaks. Whisper and the Piper voice load once at startup, so each turn is fast.
+- Memory: the API remembers nothing, so kibo.py keeps a `history` list and resends it with every question. It keeps only the last 10 exchanges to keep cost small. An exchange is saved only after Claude answers successfully.
+- Models: claude-haiku-5-5 for normal talk (effort "low" for speed, max_tokens 2000). If the text matches "look" or "what do you see", it takes a webcam photo and uses claude-sonnet-5-5 (effort "medium", max_tokens 4000). Thinking tokens count inside max_tokens, so I left room.
+- The system prompt asks for 1-3 spoken sentences with no markdown or emojis, because the text is read aloud.
+- Photos are not stored in the history (resending images every turn is expensive); the history only notes "I showed you a camera photo".
+- Each answer prints listen / think / speak seconds, tokens and cost. Prices (per 1M tokens): Haiku 5.5 $0.10 in / $0.50 out, Sonnet 5.5 $2 / $10.
+- Refactor, without breaking ask_camera.py: added capture_photo() (opens the camera, skips 10 warm-up frames, saves one photo, closes it) and gave estimate_cost() optional price arguments (default is still Sonnet). voice/listen.py and voice/speak.py already had reusable functions, so they were not changed.
+- Tested without a real voice: scripted sentences through the real Claude and Piper (it remembered "green" on the next question, "goodbye" exits), and Sonnet solved a synthetic "12 + 30 = ?" image. A normal turn cost about $0.00003.
+- Found: the webcam photo was very dark (mean brightness 15/255, the same with 60 warm-up frames), so the camera was probably covered or the room was dark. Needs a check with good light.
+- Not done yet: live test with a real voice, wake word instead of ENTER, refusal fallbacks (a refusal just makes Kibo say sorry), and a face display.

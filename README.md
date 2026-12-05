@@ -38,3 +38,16 @@ Use the project's virtual environment Python, because the libraries are installe
 ```
 
 Press SPACE to capture a photo and ask Kibo, ESC to quit.
+
+### Talk to Kibo (ears + brain + voice)
+
+```
+.venv\Scripts\python.exe kibo.py
+```
+
+Press ENTER to start talking, ENTER again to stop. Kibo listens (Whisper, local),
+thinks (Claude Haiku 5.5), and answers out loud (Piper, local). Say "look" or
+"what do you see" and Kibo takes a camera photo and uses Claude Sonnet 5.5 instead.
+Say "goodbye" to quit. After each answer it prints the time of each part and the cost.
+
+Test the parts alone: `voice/listen.py` (ears), `voice/speak.py "text"` (voice).

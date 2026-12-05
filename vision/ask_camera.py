@@ -77,12 +77,32 @@ def save_frame(frame) -> Path:
     return path
 
 
-def estimate_cost(input_tokens: int, output_tokens: int) -> float:
-    """Estimated cost in USD for one request."""
-    return (
-        input_tokens * PRICE_INPUT_PER_MTOK
-        + output_tokens * PRICE_OUTPUT_PER_MTOK
-    ) / 1_000_000
+def estimate_cost(
+    input_tokens: int,
+    output_tokens: int,
+    price_input: float = PRICE_INPUT_PER_MTOK,
+    price_output: float = PRICE_OUTPUT_PER_MTOK,
+) -> float:
+    """Estimated cost in USD for one request (prices are per 1M tokens)."""
+    return (input_tokens * price_input + output_tokens * price_output) / 1_000_000
+
+
+def capture_photo(camera_index: int = 0, warmup_frames: int = 10) -> Path:
+    """Open the camera, take one photo, close the camera, return the saved path.
+
+    The first frames of a webcam are often dark while auto-exposure settles,
+    so we read a few frames and keep the last one.
+    """
+    camera = open_camera(camera_index)
+    try:
+        frame = None
+        for _ in range(warmup_frames):
+            ok, frame = camera.read()
+            if not ok:
+                sys.exit("ERROR: Camera opened but returned no image.")
+        return save_frame(frame)
+    finally:
+        camera.release()
 
 
 def ask_claude(client: anthropic.Anthropic, image_path: Path, question: str) -> None:
