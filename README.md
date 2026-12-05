@@ -28,3 +28,13 @@ copy .env.example .env   # then add your ANTHROPIC_API_KEY
 I designed the robot, made the project decisions, tested everything, and understand
 the code. I used Claude Code as an AI coding assistant to write and explain code.
 `docs/devlog.md` records what I learned at each step.
+
+## Run
+
+Use the project's virtual environment Python, because the libraries are installed only there:
+
+```
+.venv\Scripts\python.exe vision\ask_camera.py
+```
+
+Press SPACE to capture a photo and ask Kibo, ESC to quit.

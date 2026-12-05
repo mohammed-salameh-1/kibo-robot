@@ -24,3 +24,9 @@
 ## 2026-12-05 - Repo renamed to kibo-robot
 - The GitHub repo was renamed to kibo-robot; updated the git remote URL to match. No old links were found in the files.
 - Added a "How this was built" section to README.md: states the design and decisions are mine and that Claude Code was used as an AI coding assistant.
+
+## 2026-12-05 - Playful style and run instructions
+- Changed line 34 of SYSTEM_PROMPT in vision/ask_camera.py to a "playful, funny robot style with a little joke". Tested with a handwritten quadratic equation: Kibo read it, solved it correctly (x = -2 or x = -3), and answered in English with a joke (3.1 s, about $0.003).
+- Learned: `py -3.12 script.py` uses the global Python, which has no project libraries. Use `.venv\Scripts\python.exe` so the venv libraries (anthropic, opencv, dotenv) are found.
+- Learned: in Git Bash (the `!` prefix in Claude Code) a backslash path like vision\ask_camera.py breaks; use forward slashes.
+- Added a "Run" section to README.md with the venv command.
