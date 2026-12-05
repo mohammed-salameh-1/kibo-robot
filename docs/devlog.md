@@ -1,4 +1,4 @@
-# Rafiq Devlog
+# Kibo Devlog
 
 ## 2026-12-04 - Project foundation
 - Created CLAUDE.md with project summary and working rules, so every session follows the same rules.
@@ -15,3 +15,8 @@
 - API key is loaded from .env with python-dotenv; clear errors for a missing key, missing camera, and common API failures.
 - Chose effort "medium" so replies are fast enough for a robot but still good at math. Thinking tokens count as output tokens, so max_tokens is 4000.
 - Not done yet: server-side refusal fallbacks (the script only prints a message on refusal).
+
+## 2026-12-05 - Rename to Kibo, English answers
+- Renamed the project from Rafiq to Kibo: easy to pronounce in every language, has a tech meaning (Kibo = Cobot Robot), and works as a wake word ("Ki-bo").
+- Changed the vision system prompt so Kibo answers in English instead of Palestinian Arabic (clear, short, friendly English).
+- Commits now carry only the owner's name (no co-author trailers).

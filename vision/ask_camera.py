@@ -1,4 +1,4 @@
-"""Rafiq eyes + brain test.
+"""Kibo eyes + brain test.
 
 Live webcam preview. SPACE captures a photo and sends it to Claude with a
 question. ESC quits.
@@ -29,14 +29,14 @@ DEFAULT_QUESTION = (
     "Describe what you see. If there is a math problem, solve it step by step."
 )
 SYSTEM_PROMPT = (
-    "You are Rafiq, a friendly home robot helper. "
-    "Always answer in Palestinian Arabic (Levantine dialect). "
+    "You are Kibo, a friendly home robot helper. "
+    "Always answer in clear, short, friendly English. "
     "Keep answers short and clear, in a warm, cheerful robot style. "
     "For math, show only the essential steps."
 )
 
 CAPTURES_DIR = Path(__file__).parent / "captures"
-WINDOW_NAME = "Rafiq camera"
+WINDOW_NAME = "Kibo camera"
 KEY_SPACE = 32
 KEY_ESC = 27
 
@@ -140,7 +140,6 @@ def ask_claude(client: anthropic.Anthropic, image_path: Path, question: str) -> 
 
 
 def main() -> None:
-    # Make Arabic print correctly in the Windows console.
     sys.stdout.reconfigure(encoding="utf-8")
 
     parser = argparse.ArgumentParser(description="Ask Claude about what the camera sees.")

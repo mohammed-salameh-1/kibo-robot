@@ -1,6 +1,6 @@
-# Rafiq - Project Guide
+# Kibo - Project Guide
 
-Rafiq is a cute home companion robot that sees with a camera, listens, talks,
+Kibo is a cute home companion robot that sees with a camera, listens, talks,
 and shows solutions on its face screen.
 
 - **Brain:** Raspberry Pi 5 (Python)
@@ -20,6 +20,8 @@ and shows solutions on its face screen.
 - Log what was done and why in `docs/devlog.md`, with the date.
 - Use Python 3.12 via the `py -3.12` command, not `python`.
 - Never put API keys or passwords in code. Keys go only in a `.env` file.
+- Git commits and PRs must have only Mohammed as author: never add Co-Authored-By or "Generated with" lines.
+- Kibo answers the user in English (camera answers, speech). Mohammed still gets Arabic explanations from Claude.
 
 ## Layout
 

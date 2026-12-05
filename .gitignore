@@ -222,5 +222,5 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Rafiq: camera captures (personal photos, keep local)
+# Kibo: camera captures (personal photos, keep local)
 vision/captures/

@@ -1,3 +1,3 @@
 # brain
 
-Claude API logic will go here: choosing Haiku or Sonnet, and deciding what Rafiq does.
+Claude API logic will go here: choosing Haiku or Sonnet, and deciding what Kibo does.

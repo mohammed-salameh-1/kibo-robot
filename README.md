@@ -1,6 +1,6 @@
-# Rafiq
+# Kibo
 
-Rafiq is a cute home companion robot. It sees with a camera, listens, talks, and
+Kibo is a cute home companion robot. It sees with a camera, listens, talks, and
 shows solutions on its face screen. It follows and helps the user hands-free
 (cooking, studying). This is a mechatronics engineering project.
 
