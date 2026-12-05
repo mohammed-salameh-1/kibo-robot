@@ -2,5 +2,6 @@ anthropic
 faster-whisper
 numpy
 opencv-python
+piper-tts
 python-dotenv
 sounddevice

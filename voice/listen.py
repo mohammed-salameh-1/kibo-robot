@@ -18,6 +18,9 @@ from faster_whisper import WhisperModel
 
 SAMPLE_RATE = 16000  # Whisper expects 16 kHz mono audio.
 MODEL_SIZE = "small"
+# Hints so Whisper spells the robot name correctly (not "Keepo" or "people").
+INITIAL_PROMPT = "Hello Kibo. Kibo is a friendly home robot."
+HOTWORDS = "Kibo"
 LANGUAGE = "en"
 
 
@@ -68,7 +71,13 @@ def transcribe(model, audio):
     """Return (text, seconds taken)."""
     start = time.perf_counter()
     # vad_filter drops silent parts, so Whisper does not invent words from silence.
-    segments, _info = model.transcribe(audio, language=LANGUAGE, vad_filter=True)
+    segments, _info = model.transcribe(
+        audio,
+        language=LANGUAGE,
+        vad_filter=True,
+        initial_prompt=INITIAL_PROMPT,
+        hotwords=HOTWORDS,
+    )
     # `segments` is lazy: the real work happens while we loop over it.
     text = " ".join(segment.text.strip() for segment in segments).strip()
     return text, time.perf_counter() - start

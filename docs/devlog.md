@@ -39,3 +39,12 @@
 - Tested without speech: mic detected, model loads, silence transcribed. Whisper invented the word "You" from pure silence, so I enabled vad_filter=True (drops silent parts); silence now returns an empty text.
 - The first run downloads the "small" model (about 500 MB); later runs use the cached copy.
 - Not done yet: live test with a real voice by the user, wake word, and sending the text to Claude.
+
+## 2026-12-05 - Whisper learns the name "Kibo" + Kibo's voice (voice/speak.py)
+- voice/listen.py: Whisper heard "Keepo" or "people" because it guesses words by how common they are. Added initial_prompt ("Hello Kibo. Kibo is a friendly home robot.") and hotwords="Kibo" so the name is expected. Not tested with a real voice yet.
+- Built voice/speak.py: turns English text into speech locally with Piper TTS, voice en_US-amy-medium (friendly, clear, medium size). Text comes from the command line, default "Hello! I am Kibo, your robot friend."
+- Piper runs on the CPU and is fast: about 3.8 seconds of audio generated in 0.2 seconds. The script prints this time, then plays the audio with sounddevice.
+- Voice files live in models/ (about 63 MB). Added models/ to .gitignore because the files are large and can be downloaded again with the command in the speak.py docstring.
+- Clear errors: missing voice file (prints the download command) and audio playback failure.
+- Added piper-tts to requirements.txt and installed it in .venv. Piper 1.9 renamed its import to piper_tts.
+- Not done yet: connecting ears -> Claude -> voice into one loop, and trying other voices.

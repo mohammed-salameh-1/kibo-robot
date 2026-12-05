@@ -224,3 +224,6 @@ __marimo__/
 
 # Kibo: camera captures (personal photos, keep local)
 vision/captures/
+
+# Kibo: downloaded voice/model files (large, not for git)
+models/
