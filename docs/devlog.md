@@ -30,3 +30,12 @@
 - Learned: `py -3.12 script.py` uses the global Python, which has no project libraries. Use `.venv\Scripts\python.exe` so the venv libraries (anthropic, opencv, dotenv) are found.
 - Learned: in Git Bash (the `!` prefix in Claude Code) a backslash path like vision\ask_camera.py breaks; use forward slashes.
 - Added a "Run" section to README.md with the venv command.
+
+## 2026-12-05 - Kibo's ears: speech-to-text (voice/listen.py)
+- Built voice/listen.py: ENTER starts recording from the microphone (sounddevice, 16 kHz mono), ENTER again stops it.
+- Transcription runs locally with faster-whisper, model "small", English, CPU with int8. Local means no internet, no cost per sentence, and the voice never leaves the laptop. A commented line shows how to switch to the GPU (device="cuda", float16) later.
+- Prints the text and how many seconds transcription took. Shows a clear error and exits if no microphone is found.
+- Added faster-whisper, numpy and sounddevice to requirements.txt and installed them inside .venv.
+- Tested without speech: mic detected, model loads, silence transcribed. Whisper invented the word "You" from pure silence, so I enabled vad_filter=True (drops silent parts); silence now returns an empty text.
+- The first run downloads the "small" model (about 500 MB); later runs use the cached copy.
+- Not done yet: live test with a real voice by the user, wake word, and sending the text to Claude.

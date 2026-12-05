@@ -1,3 +1,6 @@
 anthropic
+faster-whisper
+numpy
 opencv-python
 python-dotenv
+sounddevice
