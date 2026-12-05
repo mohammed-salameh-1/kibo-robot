@@ -22,3 +22,9 @@ py -3.12 -m venv .venv
 pip install -r requirements.txt
 copy .env.example .env   # then add your ANTHROPIC_API_KEY
 ```
+
+## How this was built
+
+I designed the robot, made the project decisions, tested everything, and understand
+the code. I used Claude Code as an AI coding assistant to write and explain code.
+`docs/devlog.md` records what I learned at each step.

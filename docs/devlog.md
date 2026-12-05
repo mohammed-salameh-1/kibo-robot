@@ -20,3 +20,7 @@
 - Renamed the project from Rafiq to Kibo: easy to pronounce in every language, has a tech meaning (Kibo = Cobot Robot), and works as a wake word ("Ki-bo").
 - Changed the vision system prompt so Kibo answers in English instead of Palestinian Arabic (clear, short, friendly English).
 - Commits now carry only the owner's name (no co-author trailers).
+
+## 2026-12-05 - Repo renamed to kibo-robot
+- The GitHub repo was renamed to kibo-robot; updated the git remote URL to match. No old links were found in the files.
+- Added a "How this was built" section to README.md: states the design and decisions are mine and that Claude Code was used as an AI coding assistant.
